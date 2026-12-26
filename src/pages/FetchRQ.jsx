@@ -25,6 +25,8 @@ const FetchRQ = () => {
     // staleTime:5000,                                          // after this 5 sec data will be stale not fresh... after that it will be called api ...
   })
 
+  // using mutation function to delete the post
+
   // conditional rendering based on the loading , error,posts data...                                                                        
   if(isLoading) return <p> Loading....</p>
   if(isError) return <p> somwthing went wrong....</p>

@@ -9,3 +9,10 @@ export const fetchPosts = async(pageNumber)=>{
 
 
 // this iis we are doing for the pagination...... if you are doing always use (useSearchParams) best practice
+
+
+// we are deleting 
+
+export const deletePost =(id)=>{
+    return api.delete(`/posts/${id}`)
+}
