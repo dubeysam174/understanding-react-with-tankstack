@@ -14,9 +14,11 @@ const FetchRQ = () => {
     }
   }
 
-  const {data,isLoading,isError}= useQuery({
+  const {data,isLoading,isError,error }= useQuery({              // out of the box gives these benefits in the useQuery ....
     queryKey: ['posts'],                                         //work as usestate,
-    queryFn: getPostsData,                                       //work as a useEffect...
+    queryFn: getPostsData,                                  //work as a useEffect...
+    gcTime:1000,                                          // it is used to define time for caching .... and also it stores but to store dynamic data it call api ..
+    staleTime:5000,
   })
 
   // conditional rendering based on the loading , error,posts data...
