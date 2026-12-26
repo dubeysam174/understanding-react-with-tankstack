@@ -14,10 +14,14 @@ const FetchRQ = () => {
     }
   }
 
-  const {data}= useQuery({
+  const {data,isLoading,isError}= useQuery({
     queryKey: ['posts'],                                         //work as usestate,
     queryFn: getPostsData,                                       //work as a useEffect...
   })
+
+  // conditional rendering based on the loading , error,posts data...
+  if(isLoading) return <p> Loading....</p>
+  if(isError) return <p> somwthing went wrong....</p>
   return (
     <div>
       FetchRQ
